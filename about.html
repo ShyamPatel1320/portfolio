@@ -46,9 +46,9 @@ img{max-width:100%}
 <p style="font-weight: 600; color: #C2410C">About me</p>
 <h1 style="font-size: 56px; line-height: 1.05; letter-spacing: -0.02em">Hi, I'm Shyam. I build AI that does real work for your business.</h1>
 <p style="font-size: 19px">I'm an AI lead developer from Ahmedabad, India, with professional experience that runs from data engineering to building AI in production, used by real teams every day.</p>
-<p>Now I take on freelance projects for businesses: AI agents for internal teams, call and media analysis, assistants that answer from your own company knowledge, and the data foundations underneath them.</p>
+<p>Tell me what slows your business down, and I'll help you solve it with AI built around how your business really works, whatever the problem and wherever it sits.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; margin-top: 8px">
-<a href="mailto:patelshyam7659@gmail.com?subject=Project%20enquiry" style="background: #FF8A4C; color: #10131A; font-weight: 600; text-decoration: none; min-height: 50px; padding: 0 24px; border-radius: 10px; display: inline-flex; align-items: center">Email me about a project</a>
+<button type="button" id="talkBtn" style="background: #FF8A4C; color: #10131A; font: inherit; font-weight: 600; border: 0; cursor: pointer; min-height: 50px; padding: 0 24px; border-radius: 10px; display: inline-flex; align-items: center">Let's talk</button>
 <a href="work.html" style="font-weight: 600; min-height: 50px; display: inline-flex; align-items: center">See my work</a>
 </div>
 </div>
@@ -130,5 +130,29 @@ img{max-width:100%}
 </footer>
 </div>
 
+<dialog id="talk" style="border: 0; border-radius: 20px; padding: 0; width: min(520px, 92vw); color: #10131A; box-shadow: 0 30px 80px #0006">
+<form id="talkForm" style="padding: 32px; display: flex; flex-direction: column; gap: 14px; font: 16px/1.5 Inter, system-ui, sans-serif">
+<div style="display: flex; justify-content: space-between; align-items: start; gap: 12px"><h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; line-height: 1.1; margin: 0">Let's talk</h2><button type="button" id="talkClose" aria-label="Close" style="background: none; border: 0; font-size: 28px; line-height: 1; cursor: pointer; min-width: 44px; min-height: 44px">&times;</button></div>
+<p style="margin: 0; color: #4A5060">Tell me a little about what you're working on. I'll reply within a day.</p>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600">Name<input id="tf-name" name="name" required autocomplete="name" style="font: inherit; font-weight: 400; padding: 12px; border: 1px solid #10131A33; border-radius: 10px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600">Email<input id="tf-email" name="email" type="email" required autocomplete="email" style="font: inherit; font-weight: 400; padding: 12px; border: 1px solid #10131A33; border-radius: 10px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600">Company <span style="font-weight: 400; color: #4A5060">(optional)</span><input id="tf-company" name="company" autocomplete="organization" style="font: inherit; font-weight: 400; padding: 12px; border: 1px solid #10131A33; border-radius: 10px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600">What are you trying to solve?<textarea id="tf-problem" name="message" required rows="4" style="font: inherit; font-weight: 400; padding: 12px; border: 1px solid #10131A33; border-radius: 10px; resize: vertical"></textarea></label>
+<input type="hidden" name="_subject" value="New message from your portfolio">
+<button type="submit" id="talkSend" style="background: #FF8A4C; color: #10131A; font: inherit; font-weight: 600; border: 0; cursor: pointer; min-height: 50px; border-radius: 10px">Send</button>
+<p id="talkStatus" role="status" style="margin: 0; min-height: 1.5em"></p>
+</form>
+</dialog>
+<script>
+{const d=document.getElementById('talk'),f=document.getElementById('talkForm'),s=document.getElementById('talkStatus'),b=document.getElementById('talkSend');
+document.getElementById('talkBtn').addEventListener('click',()=>d.showModal());
+document.getElementById('talkClose').addEventListener('click',()=>d.close());
+d.addEventListener('click',e=>{if(e.target===d)d.close()});
+f.addEventListener('submit',async e=>{e.preventDefault();b.disabled=true;s.textContent='Sending...';
+try{const r=await fetch('https://formsubmit.co/ajax/patelshyam7659@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
+if(!r.ok)throw 0;f.reset();s.textContent='Thanks! Your message is on its way. I\'ll be in touch soon.';}
+catch(_){s.textContent='That didn\'t go through. Please email patelshyam7659@gmail.com instead.';}
+b.disabled=false;});}
+</script>
 </body>
 </html>
