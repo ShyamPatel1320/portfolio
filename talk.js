@@ -14,8 +14,8 @@ document.addEventListener('click',function(e){
  open(t);});
 f.addEventListener('submit',function(e){e.preventDefault();b.disabled=true;st.textContent='Sending...';
  var data={};new FormData(f).forEach(function(v,k){data[k]=v});
- fetch('https://formsubmit.co/ajax/patelshyam7659@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+ fetch('https://formsubmit.co/ajax/shyampatelfde@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
  .then(function(r){if(!r.ok)throw 0;f.reset();st.textContent='Thanks! Your message is on its way. I\u2019ll be in touch soon.'})
- .catch(function(){st.textContent='That didn\u2019t go through. Please email patelshyam7659@gmail.com instead.'})
+ .catch(function(){st.textContent='That didn\u2019t go through. Please email shyampatelfde@gmail.com instead.'})
  .then(function(){b.disabled=false});});
 })();
